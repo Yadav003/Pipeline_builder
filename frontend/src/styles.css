@@ -1,0 +1,338 @@
+/* Global Styles */
+:root {
+  --primary-color: #5b21b6;
+  --primary-light: #7c3aed;
+  --primary-dark: #4c1d95;
+  --secondary-color: #0ea5e9;
+  --background-light: #f8fafc;
+  --border-color: #e2e8f0;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background-light);
+}
+
+/* App Container */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+/* Toolbar Styles */
+.toolbar {
+  background: white;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  z-index: 10;
+}
+
+.toolbar-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.toolbar-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.draggable-btn {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: grab;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.draggable-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  background: linear-gradient(135deg, var(--primary-light) 0%, #6d28d9 100%);
+}
+
+.draggable-btn:active {
+  cursor: grabbing;
+}
+
+/* Canvas Area */
+.canvas-container {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.react-flow-wrapper {
+  width: 100%;
+  height: 100%;
+}
+
+/* Node Styles */
+.node {
+  background: white;
+  border: 2px solid var(--primary-color);
+  border-radius: 8px;
+  padding: 12px;
+  min-width: 180px;
+  max-width: 300px;
+  box-shadow: var(--shadow-md);
+  transition: all 0.2s ease;
+}
+
+.node:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.node-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.node-description {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.node-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.node-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.node-field-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.node-field-input,
+.node-field-select,
+.node-field-textarea {
+  padding: 6px 8px;
+  font-size: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-family: inherit;
+  transition: border-color 0.2s ease;
+}
+
+.node-field-input:focus,
+.node-field-select:focus,
+.node-field-textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.1);
+}
+
+.node-field-textarea {
+  resize: vertical;
+  min-height: 60px;
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+}
+
+/* Handle Styling */
+.react-flow__handle {
+  background: var(--primary-light);
+  border: 2px solid white;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.react-flow__handle:hover {
+  width: 14px;
+  height: 14px;
+  background: var(--primary-color);
+}
+
+.react-flow__handle-top {
+  top: -10px;
+}
+
+.react-flow__handle-bottom {
+  bottom: -10px;
+}
+
+.react-flow__handle-left {
+  left: -10px;
+}
+
+.react-flow__handle-right {
+  right: -10px;
+}
+
+/* Node Type Specific Colors */
+.node-calculator {
+  border-color: #2196f3;
+  background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+}
+
+.node-database {
+  border-color: #9c27b0;
+  background: linear-gradient(135deg, #f3e5f5 0%, #fce4ec 100%);
+}
+
+.node-api {
+  border-color: #ff9800;
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+}
+
+.node-filter {
+  border-color: #4caf50;
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+}
+
+.node-summarizer {
+  border-color: #e91e63;
+  background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+}
+
+.node-text {
+  border-color: #00bcd4;
+  background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%);
+}
+
+.node-llm {
+  border-color: #673ab7;
+  background: linear-gradient(135deg, #ede7f6 0%, #ddd6f3 100%);
+}
+
+.node-input {
+  border-color: #2e7d32;
+  background: linear-gradient(135deg, #e8f5e9 0%, #a5d6a7 100%);
+}
+
+.node-output {
+  border-color: #d32f2f;
+  background: linear-gradient(135deg, #ffebee 0%, #ef9a9a 100%);
+}
+
+/* Submit Button */
+.submit-btn-container {
+  padding: 16px 20px;
+  background: white;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+/* React Flow Controls */
+.react-flow__controls {
+  background: white;
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+}
+
+.react-flow__controls button {
+  border: 1px solid var(--border-color);
+  background: white;
+  transition: all 0.2s ease;
+}
+
+.react-flow__controls button:hover {
+  background: var(--background-light);
+  color: var(--primary-color);
+}
+
+/* React Flow MiniMap */
+.react-flow__minimap {
+  background-color: white;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+/* Connection Line */
+.react-flow__edge-path {
+  stroke: var(--primary-light);
+  stroke-width: 2;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--primary-color);
+  stroke-width: 3;
+}
+
+/* Background */
+.react-flow__background {
+  background-color: var(--background-light);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .toolbar-buttons {
+    gap: 6px;
+  }
+
+  .draggable-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .node {
+    min-width: 150px;
+    max-width: 250px;
+  }
+}
