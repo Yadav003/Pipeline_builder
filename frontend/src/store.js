@@ -51,4 +51,13 @@ export const useStore = create((set, get) => ({
         }),
       });
     },
+    updateNode: (nodeId, newData) => {
+      set({
+        nodes: get().nodes.map((node) => 
+          node.id === nodeId 
+            ? { ...node, data: { ...node.data, ...newData } }
+            : node
+        ),
+      });
+    },
   }));

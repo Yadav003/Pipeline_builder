@@ -12,6 +12,14 @@ export const CalculatorNode = createNode({
       type: 'select',
       options: ['Add', 'Subtract', 'Multiply', 'Divide'],
       defaultValue: 'Add',
+      triggerDataFlow: true,
+    },
+    {
+      name: 'Second Value',
+      key: 'secondValue',
+      type: 'number',
+      defaultValue: 0,
+      triggerDataFlow: true,
     },
   ],
   handles: [

@@ -1,5 +1,3 @@
-// submit.js
-
 import { useStore } from './store';
 import { shallow } from 'zustand/shallow';
 
@@ -13,7 +11,6 @@ export const SubmitButton = () => {
 
   const handleSubmit = async () => {
     try {
-      // Prepare the payload
       const payload = {
         nodes: nodes.map(node => ({
           id: node.id,
@@ -30,7 +27,6 @@ export const SubmitButton = () => {
         })),
       };
 
-      // Send to backend
       const response = await fetch('http://localhost:8000/pipelines/parse', {
         method: 'POST',
         headers: {
@@ -45,13 +41,12 @@ export const SubmitButton = () => {
 
       const data = await response.json();
 
-      // Show results in alert
       const message = `
 Pipeline Analysis Results:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-📊 Number of Nodes: ${data.num_nodes}
-🔗 Number of Edges: ${data.num_edges}
-✓ Is Valid DAG: ${data.is_dag ? 'Yes' : 'No'}
+ Number of Nodes: ${data.num_nodes}
+ Number of Edges: ${data.num_edges}
+ Is Valid DAG: ${data.is_dag ? 'Yes' : 'No'}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
       `.trim();
 

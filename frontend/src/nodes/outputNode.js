@@ -1,5 +1,3 @@
-// outputNode.js
-
 import { useState } from 'react';
 import { Handle, Position } from 'reactflow';
 
@@ -34,6 +32,16 @@ export const OutputNode = ({ id, data }) => {
             <option value="Text">Text</option>
             <option value="File">Image</option>
           </select>
+        </div>
+        <div className="node-field">
+          <label className="node-field-label">Result:</label>
+          <input 
+            type="text" 
+            className="node-field-input"
+            value={data?.outputValue !== undefined ? data.outputValue : 'Waiting for input...'}
+            readOnly
+            style={{ backgroundColor: '#f5f5f5' }}
+          />
         </div>
       </div>
       <Handle

@@ -6,7 +6,6 @@ from collections import defaultdict, deque
 
 app = FastAPI()
 
-# Enable CORS for frontend
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -37,28 +36,20 @@ class Pipeline(BaseModel):
     edges: List[Edge]
 
 def is_dag(nodes: List[Node], edges: List[Edge]) -> bool:
-    """
-    Check if the graph formed by nodes and edges is a Directed Acyclic Graph (DAG).
-    Uses topological sort with DFS to detect cycles.
-    """
     if not nodes or not edges:
-        return True  # Empty graph is a DAG
+        return True
     
-    # Build adjacency list
     graph = defaultdict(list)
     in_degree = defaultdict(int)
     
-    # Initialize all nodes
     for node in nodes:
         if node.id not in in_degree:
             in_degree[node.id] = 0
     
-    # Build graph and calculate in-degrees
     for edge in edges:
         graph[edge.source].append(edge.target)
         in_degree[edge.target] += 1
     
-    # Kahn's algorithm for topological sort
     queue = deque([node_id for node_id in in_degree if in_degree[node_id] == 0])
     sorted_nodes = []
     
@@ -71,17 +62,10 @@ def is_dag(nodes: List[Node], edges: List[Edge]) -> bool:
             if in_degree[neighbor] == 0:
                 queue.append(neighbor)
     
-    # If we can't sort all nodes, there's a cycle
     return len(sorted_nodes) == len(nodes)
 
 @app.post('/pipelines/parse')
 def parse_pipeline(pipeline: Pipeline):
-    """
-    Parse a pipeline and return:
-    - num_nodes: Number of nodes in the pipeline
-    - num_edges: Number of edges in the pipeline
-    - is_dag: Whether the pipeline forms a valid DAG
-    """
     num_nodes = len(pipeline.nodes)
     num_edges = len(pipeline.edges)
     dag_valid = is_dag(pipeline.nodes, pipeline.edges)
